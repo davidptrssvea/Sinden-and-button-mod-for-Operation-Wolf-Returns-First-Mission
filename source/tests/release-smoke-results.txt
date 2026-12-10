@@ -1,0 +1,7 @@
+{
+    "EmbeddedFiles":  34,
+    "AllEmbeddedHashesMatch":  true,
+    "ProductionVersionChecks":  true,
+    "AimOnlyAndOptionalReleaseInstall":  true,
+    "ExactSindenRestore":  true
+}

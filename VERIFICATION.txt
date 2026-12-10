@@ -1,0 +1,47 @@
+VERIFICATION - 2026-12-10
+Installer release 1.2.1 (English)
+
+The aim plugin 1.1.0 is byte-identical to the physically tested version.
+Stable, accurate aiming and the corresponding button layout were confirmed
+by the original tester before packaging. The automatic game button plugin
+has been checked against the real game methods outside the running engine;
+this packaged component has not received a new physical gameplay test.
+
+Installer behavior is covered in isolated test directories:
+1. Aim only does not install the optional button plugin.
+2. Opting in installs both parts and restores Sinden byte-for-byte.
+3. Identical existing loader/mod files are reused and preserved on restore.
+4. Conflicting loader files stop installation before changes.
+5. Invalid Sinden configuration stops installation before changes.
+6. An injected write failure rolls back partially installed files.
+7. Later Sinden calibration changes survive button restoration.
+8. Later button edits are preserved; the journal allows a restore retry.
+9. A changed mod DLL is preserved and restoration can resume.
+10. Other mods keep their shared loader.
+11. Mod configuration edited later is preserved.
+12. Paths outside the selected game folder are rejected.
+13. An unknown game version is rejected before changes.
+14. A second installation with an existing journal is rejected.
+
+Release smoke testing exercises the engine embedded in the final EXE with
+production checksum validation enabled, in disposable directories containing
+local copies of the required game/Sinden executables. It covers aim-only and
+optional-button installation and exact Sinden configuration restoration.
+All embedded files are compared with the release payload byte-for-byte.
+No live game installation or personal Sinden configuration is modified.
+
+Button plugin checks use the real game's command types and ScreenView methods:
+- All 13 gameplay actions have the expected mapping.
+- The four menu actions and gamepad metadata are preserved.
+- The caller's saved command list is unchanged.
+- Harmony hooks cover both default and saved-control loading.
+
+The installer form model is checked for its unchecked-by-default button
+option and the Sinden selector's enabled/disabled state. English labels and
+the package text are inspected. This is not a full desktop click-through test.
+Native Windows file-picker controls may follow the operating-system language;
+the application's own interface, messages and documentation are English.
+
+Test source and reports are included under source/tests. Reproduction commands
+are in source/BUILDING.txt. Passing these tests does not establish support for
+other game builds, Sinden executables, VR mode or multiple independent guns.

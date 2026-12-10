@@ -1,0 +1,1 @@
+PASS optional unchecked by default; Sinden selector follows checkbox; English action labels fit the form model. No desktop click-through test.

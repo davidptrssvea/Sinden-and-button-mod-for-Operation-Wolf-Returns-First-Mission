@@ -1,0 +1,15 @@
+PASS aim-only
+PASS optional-and-exact-restore
+PASS existing-loader-reused
+PASS collision-is-atomic
+PASS invalid-sinden-is-atomic
+PASS write-failure-rolls-back
+PASS later-calibration-preserved
+PASS later-button-conflict-kept
+PASS changed-dll-preserved
+PASS other-mod-keeps-loader
+PASS changed-config-preserved
+PASS path-escape-rejected
+PASS unsupported-build-rejected
+PASS existing-journal-rejected
+ALL 14 TESTS PASSED

@@ -1,0 +1,57 @@
+OPTIONAL SINDEN BUTTON LAYOUT
+Player A / Player 1, right hand on the trigger.
+
+Lightgun input            Sends        Action
+Trigger on screen         MouseLeft    Fire / select in menus
+Trigger offscreen         MouseRight   Reload
+Pump                      MouseRight   Reload
+Front left                g            Grenade
+Rear left                 Space        Cover / get up / skip cinematic
+Front right               h            Medkit
+Rear right                Escape       Pause
+D-pad up                  1            Uzi
+D-pad right               2            M16
+D-pad down                3            Beretta
+D-pad left                4            Shotgun
+
+All modifiers are None. Use the same Normal and Offscreen binding for every
+input except the trigger. Sinden displays g and h in lowercase.
+F8 on the keyboard toggles the aim mod. Enable the white border with your
+configured Sinden shortcut; Alt+B was used with the tested setup. This
+installer does not alter that shortcut or put it on a lightgun button.
+
+IN-GAME MAPPING
+Shoot = MouseLeft
+Launch a Grenade = unbound (no keyboard key or mouse button)
+Launch a Grenade (alt) = G
+Reload = MouseRight
+Reload (alt) = MouseMiddle
+Use a Medikit = H
+Pause = Escape
+Skip a Cinematic = Space
+Take the Uzi = 1
+Take the M16 = 2
+Take the Beretta = 3
+Take the Shotgun = 4
+Get up = Space
+
+AUTOMATIC SETUP
+Select the optional button checkbox in the installer, select Lightgun.exe,
+close the game and Sinden, and click Install. Restart Sinden afterward.
+Automatic setup requires the verified Windows 2.08 executable (2.8.0.2).
+The optional game plugin applies the above gameplay bindings each time
+controls load. It stays active until the component is removed by restore.
+
+MANUAL SETUP / OTHER SINDEN VERSIONS
+1. Install aim only, leaving the optional checkbox unchecked.
+2. In your Sinden software, assign Player A's Normal and Offscreen buttons
+   using the table above. Set every modifier to None. Save your changes.
+3. In the game's Settings > Input, enter the in-game mapping above. Clear
+   the PRIMARY grenade binding and assign G to the ALTERNATE grenade binding
+   so right-click reload does not also trigger a grenade.
+4. Test firing, pump/offscreen reload, cover and weapon selection in training.
+
+Sinden menu labels may differ between software versions. For your own layout,
+keep the Sinden output keys and the game's input bindings in agreement.
+Calibration is specific to your display and is not transferred by this mod.
+Player A bindings affect other games using the same Sinden configuration.

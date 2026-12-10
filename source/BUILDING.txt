@@ -1,0 +1,44 @@
+SOURCE / BUILD
+
+Original aim implementation: AbsoluteAim.cs + RawMouseReader.cs (1.1.0).
+Optional game button component: ButtonProfile.cs (1.0.0).
+Installer: InstallerCore.cs + Setup.cs (1.2.1).
+
+Build on Windows with .NET Framework's C# compiler, available at:
+%WINDIR%\Microsoft.NET\Framework64\v4.0.30319\csc.exe
+Use PowerShell with a local, compatible game installation for game references.
+No proprietary game references are distributed in this package.
+
+From the package root, run:
+  .\source\Build.ps1 -GamePath "X:\SteamLibrary\steamapps\common\Operation Wolf" -Stage "." -Output ".\Rebuilt-Setup.exe"
+
+This compiles the button component and installer, retaining the already tested
+aim DLL in payload. Only the known payload/optional/licenses directories and
+the four root documentation files are embedded; no local backups or logs.
+The resulting EXE contains everything it needs to install offline.
+
+To rebuild the original aim DLL separately:
+  .\source\BuildAim.ps1 -GamePath "X:\SteamLibrary\steamapps\common\Operation Wolf" -PackageRoot "." -Output ".\Rebuilt-Aim.dll"
+
+Tests are supplied as source in source/tests. They use synthetic disposable
+directories for installer behavior and the locally installed game assemblies
+for button mapping and Harmony integration. validate=false is used only by
+test fixtures, never by the normal setup UI.
+
+After building, run from the package/repository root:
+  .\source\tests\Run-Tests.ps1 -PackageRoot "." -TestRoot ".\.build\tests" -GamePath "X:\SteamLibrary\steamapps\common\Operation Wolf"
+
+To check the compiled EXE with production compatibility checks enabled, use
+Windows PowerShell (powershell.exe, not pwsh.exe):
+  powershell.exe -NoProfile -File .\source\tests\ReleaseSmoke.ps1 -PackageRoot "." -Installer ".\Rebuilt-Setup.exe" -GamePath "X:\SteamLibrary\steamapps\common\Operation Wolf" -SindenExe "X:\Sinden\Lightgun.exe" -TestRoot ".\.build\smoke"
+
+Close Operation Wolf and Sinden before tests. The smoke test copies the
+required reference binaries into a new disposable fixture and uses synthetic
+Sinden settings; it does not install into the supplied game/Sinden folders.
+Fixture directories are kept for inspection. Do not redistribute them: they
+contain local copies of proprietary reference files. Test reports alone are
+safe to include after reviewing them for personal paths.
+
+No telemetry, networking, registry writes, scheduled tasks or auto-start entry
+are used. Steam registry/library metadata is read only to suggest a game path.
+The installer does not launch the game or Sinden, or kill either process.

@@ -1,0 +1,2 @@
+PASS real game command types: all 13 actions, 4 menu actions preserved, saved list untouched, gamepad metadata preserved.
+PASS Harmony hooks against actual ScreenView methods: default and saved controls overridden, saved argument unchanged.

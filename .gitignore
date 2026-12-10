@@ -1,0 +1,12 @@
+# Generated installers and build/test workspaces.
+/package.zip
+/dist/
+/.build/
+/*.exe
+/SHA256SUMS.txt
+*.pdb
+
+# Never commit installation journals, logs or personal settings.
+.operationwolf-sinden-setup*/
+Lightgun.exe.Config
+LogOutput.log
