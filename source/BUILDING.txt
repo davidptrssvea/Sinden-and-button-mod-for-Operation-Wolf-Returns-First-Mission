@@ -2,7 +2,7 @@ SOURCE / BUILD
 
 Original aim implementation: AbsoluteAim.cs + RawMouseReader.cs (1.1.0).
 Optional game button component: ButtonProfile.cs (1.0.0).
-Installer: InstallerCore.cs + Setup.cs (1.2.1).
+Installer: InstallerCore.cs + Setup.cs (1.2.2).
 
 Build on Windows with .NET Framework's C# compiler, available at:
 %WINDIR%\Microsoft.NET\Framework64\v4.0.30319\csc.exe
@@ -16,6 +16,10 @@ This compiles the button component and installer, retaining the already tested
 aim DLL in payload. Only the known payload/optional/licenses directories and
 the four root documentation files are embedded; no local backups or logs.
 The resulting EXE contains everything it needs to install offline.
+
+For installer-only updates that reuse both checked-in plugin binaries:
+  powershell.exe -NoProfile -File .\source\Build.ps1 -InstallerOnly -Stage "." -Output ".\Rebuilt-Setup.exe"
+  powershell.exe -NoProfile -File .\source\tests\Run-Tests.ps1 -InstallerOnly -PackageRoot "." -TestRoot ".\.build\tests"
 
 To rebuild the original aim DLL separately:
   .\source\BuildAim.ps1 -GamePath "X:\SteamLibrary\steamapps\common\Operation Wolf" -PackageRoot "." -Output ".\Rebuilt-Aim.dll"
@@ -32,8 +36,10 @@ To check the compiled EXE with production compatibility checks enabled, use
 Windows PowerShell (powershell.exe, not pwsh.exe):
   powershell.exe -NoProfile -File .\source\tests\ReleaseSmoke.ps1 -PackageRoot "." -Installer ".\Rebuilt-Setup.exe" -GamePath "X:\SteamLibrary\steamapps\common\Operation Wolf" -SindenExe "X:\Sinden\Lightgun.exe" -TestRoot ".\.build\smoke"
 
+Repeat with each supported Lightgun.exe. Add -UseConfigCopy to test a copy of the adjacent Lightgun.exe.config instead of synthetic settings. Keep the fixture private.
+
 Close Operation Wolf and Sinden before tests. The smoke test copies the
-required reference binaries into a new disposable fixture and uses synthetic
+required reference binaries into a new disposable fixture and by default uses synthetic
 Sinden settings; it does not install into the supplied game/Sinden folders.
 Fixture directories are kept for inspection. Do not redistribute them: they
 contain local copies of proprietary reference files. Test reports alone are

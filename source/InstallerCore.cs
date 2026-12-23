@@ -24,7 +24,7 @@ namespace WolfSetup
     public sealed class InstallState
     {
         public int Format = 1;
-        public string Version = "1.2.1";
+        public string Version = "1.2.2";
         public string GamePath;
         public string Status;
         public bool Buttons;
@@ -47,6 +47,7 @@ namespace WolfSetup
         public const string GameAssembly = "OperationWolf_Data\\Managed\\Virtuallyz.VRShooter.dll";
         public const string GameHash = "89DF8F0967A90CB02145BC1607EFC3CCF5FFF2223542C93DF7CCADD0BA1F0A48";
         public const string SindenExeHash = "5FDBB184DFC8BD0172CE8AB9B40A702BAF2D4E591070A421ADC9163859727BDD";
+        public const string Sinden208bExeHash = "E060668EA00832B691AA4BE27A2C69EA60EFBB8C95909A7F2BC91AA19FE49FDC";
         private readonly Dictionary<string, byte[]> package;
         public Action<string> Log = delegate { };
         // Test injection is never exposed in the installer UI or command line.
@@ -218,7 +219,12 @@ namespace WolfSetup
                 if (String.IsNullOrWhiteSpace(sindenExe)) throw new IOException("Select Lightgun.exe to install the optional button mapping.");
                 sindenExe = Path.GetFullPath(sindenExe);
                 if (!File.Exists(sindenExe) || !Path.GetFileName(sindenExe).Equals("Lightgun.exe", StringComparison.OrdinalIgnoreCase)) throw new IOException("Select Sinden Lightgun.exe.");
-                if (validate && FileHash(sindenExe) != SindenExeHash) throw new IOException("Automatic button mapping supports the verified Sinden Windows 2.08 executable (2.8.0.2). For other versions, install aim only and follow the included button guide.");
+                if (validate)
+                {
+                    string hash = FileHash(sindenExe);
+                    if (hash != SindenExeHash && hash != Sinden208bExeHash)
+                        throw new IOException("Unrecognized Lightgun.exe (SHA-256: " + hash + "). Automatic button mapping supports the verified Windows 2.08 and 2.08b builds. For other versions, install aim only and follow the included button guide.");
+                }
                 state.SindenConfig = Inside(Path.GetDirectoryName(sindenExe), "Lightgun.exe.Config");
                 sindenOriginal = File.ReadAllBytes(state.SindenConfig);
                 sindenMapped = MapSinden(sindenOriginal, out state.SindenBefore);

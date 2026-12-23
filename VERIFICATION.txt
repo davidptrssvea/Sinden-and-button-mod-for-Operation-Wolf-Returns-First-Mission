@@ -1,5 +1,5 @@
-VERIFICATION - 2026-12-10
-Installer release 1.2.1 (English)
+VERIFICATION - 2026-12-23
+Installer release 1.2.2 (English)
 
 The aim plugin 1.1.0 is byte-identical to the physically tested version.
 Stable, accurate aiming and the corresponding button layout were confirmed
@@ -28,6 +28,10 @@ production checksum validation enabled, in disposable directories containing
 local copies of the required game/Sinden executables. It covers aim-only and
 optional-button installation and exact Sinden configuration restoration.
 All embedded files are compared with the release payload byte-for-byte.
+For 1.2.2 the installer checks ran on copies of both Sinden configurations
+with the matching executables. Each test checks 40 mappings, compares the
+remaining XML, and rejects an altered executable. The gameplay and Harmony
+tests below are from 1.2.1. Both plugins remain byte-identical.
 No live game installation or personal Sinden configuration is modified.
 
 Button plugin checks use the real game's command types and ScreenView methods:

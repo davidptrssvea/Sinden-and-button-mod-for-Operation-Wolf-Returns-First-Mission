@@ -26,7 +26,7 @@ Direct absolute mouse aiming for a Sinden Lightgun in the **Windows Steam, non-V
 | Players | **One lightgun / Player 1**; independent two-gun input is not supported |
 | Windows | Windows 10/11 with .NET Framework 4.5 or later |
 | Sinden | Installed separately and calibrated for your own display, with its white border enabled |
-| Automatic Sinden button mapping | The verified **Windows 2.08** executable, file version **2.8.0.2**, checked by SHA-256 |
+| Automatic Sinden button mapping | Either verified **Windows 2.08 or 2.08b** executable, file version **2.8.0.2**, checked by SHA-256 |
 | Folder access | Your account needs write access to the game folder and, for button mapping, the Sinden folder |
 
 The installer rejects an unknown game build. Other Sinden software versions can use the aim-only installation and the [manual button guide](BUTTON-GUIDE.txt); automatic mapping is restricted to the verified executable. A version label alone does not bypass the checksum check.
@@ -35,9 +35,9 @@ The installer does not include the game or the Sinden application. It does not r
 
 ## Installation
 
-1. Open [Releases](https://github.com/davidptrssvea/Sinden-and-button-mod-for-Operation-Wolf-Returns-First-Mission/releases/latest). Download **`OperationWolf-Sinden-Setup-1.2.1.exe`** for the standalone installer, or the named **`OperationWolf-Sinden-Setup-1.2.1.zip`** for the installer, guides, payload and source together. GitHub's automatic **Source code** archives do not include the compiled installer.
+1. Open [Releases](https://github.com/davidptrssvea/Sinden-and-button-mod-for-Operation-Wolf-Returns-First-Mission/releases/latest). Download **`OperationWolf-Sinden-Setup-1.2.2.exe`** for the standalone installer, or the named **`OperationWolf-Sinden-Setup-1.2.2.zip`** for the installer, guides, payload and source together. GitHub's automatic **Source code** archives do not include the compiled installer.
 2. If you downloaded the ZIP, extract it. Close Operation Wolf.
-3. Run **`OperationWolf-Sinden-Setup-1.2.1.exe`**. Check the detected game folder, or click **Browse...** and select `OperationWolf.exe`.
+3. Run **`OperationWolf-Sinden-Setup-1.2.2.exe`**. Check the detected game folder, or click **Browse...** and select `OperationWolf.exe`.
 4. Choose your controls:
    - **Aim only:** leave **Also install button mapping in Sinden and the game (optional)** unchecked. Your current bindings are kept.
    - **Aim + buttons:** check that option, select your Sinden `Lightgun.exe`, and close Sinden before clicking Install.
@@ -95,7 +95,7 @@ If an installation is interrupted, use **Restore / uninstall** to finish recover
 | Symptom | What to check |
 | --- | --- |
 | Unsupported game version | The package supports build 12197373. Do not bypass the check; a different build needs separate verification. |
-| Unsupported Sinden version | Use aim only and map the buttons manually, or use the verified Windows 2.08 executable. |
+| Unsupported Sinden version | Use aim only and map the buttons manually, or use a verified Windows 2.08 or 2.08b executable. |
 | Sinden configuration is missing | Start Sinden normally to create/save its settings, close it, then select that installation's `Lightgun.exe`. |
 | The installer asks you to close a program | Exit the game and, if buttons are selected, Sinden. The installer does not terminate either program for you. |
 | A loader or mod file already differs | Restore the previous installation or merge it manually. The installer will not overwrite a different loader silently. |
@@ -107,7 +107,7 @@ Aim configuration: `BepInEx\config\local.operationwolf.absoluteaim.cfg`. Setup e
 
 ## Source, verification and package contents
 
-Installer **1.2.1** contains aim plugin **1.1.0**, optional button plugin **1.0.0**, and **BepInEx 5.4.23.6 x64** with its dependencies. The aim DLL is unchanged from the physically tested version.
+Installer **1.2.2** contains aim plugin **1.1.0**, optional button plugin **1.0.0**, and **BepInEx 5.4.23.6 x64** with its dependencies. The aim DLL is unchanged from the physically tested version.
 
 - [`source/`](source/) — aim, raw-input reader, button plugin, installer and tests.
 - [`payload/`](payload/) — aim plugin, minimal defaults and redistributable loader dependencies.

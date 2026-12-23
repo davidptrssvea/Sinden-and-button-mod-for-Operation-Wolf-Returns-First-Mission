@@ -14,8 +14,8 @@ using Microsoft.Win32;
 
 [assembly: AssemblyTitle("Operation Wolf Sinden Setup")]
 [assembly: AssemblyDescription("Sinden Aim 1.1 + optional button profile installer")]
-[assembly: AssemblyVersion("1.2.1.0")]
-[assembly: AssemblyFileVersion("1.2.1.0")]
+[assembly: AssemblyVersion("1.2.2.0")]
+[assembly: AssemblyFileVersion("1.2.2.0")]
 
 namespace WolfSetup
 {
@@ -27,7 +27,7 @@ namespace WolfSetup
         private bool busy;
         public SetupForm()
         {
-            Text = "Operation Wolf - Sinden Setup 1.2.1";
+            Text = "Operation Wolf - Sinden Setup 1.2.2";
             Font = new Font("Segoe UI", 10F); AutoScaleMode = AutoScaleMode.Dpi;
             ClientSize = new Size(770, 620); MinimumSize = new Size(790, 660);
             StartPosition = FormStartPosition.CenterScreen;
@@ -40,7 +40,7 @@ namespace WolfSetup
             buttons.Text = "Also install button mapping in Sinden and the game (optional)";
             buttons.SetBounds(28, 213, 710, 28); buttons.Checked = false;
             var optional = new Label { Text = "Player A: pump/offscreen trigger = reload | G = grenade | H = medkit\nSpace = cover/skip cinematic | Esc = pause | D-pad = weapons 1-4", Location = new Point(49, 246), Size = new Size(690, 47) };
-            var sindenLabel = new Label { Text = "Sinden Lightgun.exe (Windows 2.08 / 2.8.0.2)", Location = new Point(28, 305), Size = new Size(650, 24) };
+            var sindenLabel = new Label { Text = "Sinden Lightgun.exe (Windows 2.08 or 2.08b / 2.8.0.2)", Location = new Point(28, 305), Size = new Size(650, 24) };
             sinden.SetBounds(28, 333, 600, 28); sinden.Text = DiscoverSinden(); sinden.Enabled = false;
             sindenBrowse.Text = "Browse..."; sindenBrowse.SetBounds(638, 331, 100, 32); sindenBrowse.Enabled = false;
             sindenBrowse.Click += delegate { using (var d = new OpenFileDialog { Filter = "Sinden|Lightgun.exe", Title = "Select Sinden Lightgun.exe" }) if (d.ShowDialog(this) == DialogResult.OK) sinden.Text = d.FileName; };

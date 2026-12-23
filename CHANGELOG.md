@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.2 - 2026-12-23
+
+Automatic button mapping accepts both verified Lightgun.exe builds from Sinden Windows 2.08 and 2.08b (file version 2.8.0.2). Unknown builds still require manual mapping. The installer now shows the detected SHA-256 on a mismatch. Both game plugins are unchanged.
+
 ## 1.2.1 - 2026-12-10
 
 First public GitHub release.

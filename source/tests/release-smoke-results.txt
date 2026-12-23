@@ -1,7 +1,24 @@
-{
-    "EmbeddedFiles":  34,
-    "AllEmbeddedHashesMatch":  true,
-    "ProductionVersionChecks":  true,
-    "AimOnlyAndOptionalReleaseInstall":  true,
-    "ExactSindenRestore":  true
-}
+[
+  {
+    "EmbeddedFiles": 34,
+    "AllEmbeddedHashesMatch": true,
+    "ProductionVersionChecks": true,
+    "LightgunSHA256": "5FDBB184DFC8BD0172CE8AB9B40A702BAF2D4E591070A421ADC9163859727BDD",
+    "CopiedConfig": true,
+    "VerifiedMappings": 40,
+    "ModifiedExeRejected": true,
+    "AimOnlyAndOptionalReleaseInstall": true,
+    "ExactSindenRestore": true
+  },
+  {
+    "EmbeddedFiles": 34,
+    "AllEmbeddedHashesMatch": true,
+    "ProductionVersionChecks": true,
+    "LightgunSHA256": "E060668EA00832B691AA4BE27A2C69EA60EFBB8C95909A7F2BC91AA19FE49FDC",
+    "CopiedConfig": true,
+    "VerifiedMappings": 40,
+    "ModifiedExeRejected": true,
+    "AimOnlyAndOptionalReleaseInstall": true,
+    "ExactSindenRestore": true
+  }
+]

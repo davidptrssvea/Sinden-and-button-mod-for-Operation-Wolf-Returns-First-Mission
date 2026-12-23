@@ -38,7 +38,7 @@ Get up = Space
 AUTOMATIC SETUP
 Select the optional button checkbox in the installer, select Lightgun.exe,
 close the game and Sinden, and click Install. Restart Sinden afterward.
-Automatic setup requires the verified Windows 2.08 executable (2.8.0.2).
+Automatic setup requires a verified Windows 2.08 or 2.08b executable (2.8.0.2).
 The optional game plugin applies the above gameplay bindings each time
 controls load. It stays active until the component is removed by restore.
 

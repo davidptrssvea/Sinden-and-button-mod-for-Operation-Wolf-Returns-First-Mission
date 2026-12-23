@@ -1,7 +1,8 @@
 param(
     [Parameter(Mandatory=$true)][string]$PackageRoot,
     [Parameter(Mandatory=$true)][string]$TestRoot,
-    [Parameter(Mandatory=$true)][string]$GamePath
+    [Parameter(Mandatory=$true, ParameterSetName='Full')][string]$GamePath,
+    [Parameter(Mandatory=$true, ParameterSetName='Installer')][switch]$InstallerOnly
 )
 $ErrorActionPreference = 'Stop'
 $PackageRoot = [IO.Path]::GetFullPath($PackageRoot)
@@ -27,6 +28,7 @@ if ($LASTEXITCODE -ne 0) { throw 'UI model tests failed to compile.' }
 & $uiTest | Tee-Object (Join-Path $TestRoot 'ui-results.txt')
 if ($LASTEXITCODE -ne 0) { throw 'UI model tests failed.' }
 
+if ($InstallerOnly) { return }
 $lib = Join-Path $GamePath 'OperationWolf_Data\Managed'
 $core = Join-Path $PackageRoot 'payload\BepInEx\core'
 $optional = Join-Path $PackageRoot 'optional'

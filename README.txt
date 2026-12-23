@@ -1,8 +1,8 @@
-OPERATION WOLF SINDEN SETUP 1.2.1
+OPERATION WOLF SINDEN SETUP 1.2.2
 Aim plugin 1.1.0 + optional button plugin 1.0.0
 
 QUICK START
-1. Run OperationWolf-Sinden-Setup-1.2.1.exe.
+1. Run OperationWolf-Sinden-Setup-1.2.2.exe.
 2. Check the game folder. Setup normally detects the Steam installation.
    Otherwise, use Browse... to select OperationWolf.exe.
 3. Leave the optional button checkbox OFF to install only the aim fix.
@@ -57,7 +57,7 @@ SUPPORTED CONFIGURATION
   build 12197373, non-VR (OperationWolf.exe).
 - The affected game assembly is checked by SHA-256. Unknown builds are
   rejected before any installation changes.
-- Automatic Sinden mapping requires the verified Windows 2.08 executable,
+- Automatic Sinden mapping requires a verified Windows 2.08 or 2.08b executable,
   file version 2.8.0.2, checked by SHA-256. For other versions, use aim only
   and map controls manually using BUTTON-GUIDE.txt.
 - One lightgun / Player 1. Independent two-gun input is not supported.
